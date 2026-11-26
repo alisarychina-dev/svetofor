@@ -1,0 +1,608 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Georgia', serif;
+  color: #f3e8ff;
+  background: linear-gradient(135deg, #2a0a4a 0%, #4b1b7a 50%, #6a2fa0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 64 64'><path d='M32 4 L38.5 25 L60 25 L42.5 38 L49 59 L32 46 L15 59 L21.5 38 L4 25 L25.5 25 Z' fill='%23c77dff' stroke='%237b2cbf' stroke-width='2.5' stroke-linejoin='round'/><circle cx='32' cy='32' r='3' fill='%23ffe066'/></svg>") 16 16, auto;
+}
+
+/* Плавающие сердечки */
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.hearts-bg::before,
+.hearts-bg::after {
+  content: "💜";
+  position: absolute;
+  font-size: 30px;
+  opacity: 0.25;
+  animation: float 12s linear infinite;
+}
+.hearts-bg::before { left: 10%; top: 100%; }
+.hearts-bg::after  { left: 75%; top: 100%; animation-delay: 4s; }
+
+@keyframes float {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+  100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+
+/* Контент */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  width: 100%;
+  text-align: center;
+}
+
+.title {
+  font-size: 2.6rem;
+  margin-bottom: 10px;
+  color: #e0aaff;
+  text-shadow: 0 0 25px rgba(199, 125, 255, 0.7);
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+  color: #cbb2ff;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(199, 125, 255, 0.35);
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 25px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 30px rgba(123, 44, 191, 0.35);
+  text-align: left;
+}
+
+.card h2 {
+  color: #e0aaff;
+  margin-bottom: 14px;
+  font-size: 1.4rem;
+}
+
+.card p {
+  line-height: 1.7;
+  color: #f3e8ff;
+  white-space: pre-line;
+}
+
+/* Кнопки */
+.nav {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 34px;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #9d4edd, #7b2cbf);
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  box-shadow: 0 6px 20px rgba(157, 78, 221, 0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: inherit;
+  border: none;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(199, 125, 255, 0.7);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(199, 125, 255, 0.5);
+  box-shadow: none;
+}
+
+/* ───────────── КАРУСЕЛЬ ───────────── */
+.carousel {
+  position: relative;
+  max-width: 520px;
+  margin: 0 auto 20px;
+  aspect-ratio: 4 / 5;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 2px solid rgba(199, 125, 255, 0.4);
+  box-shadow: 0 12px 40px rgba(123, 44, 191, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.carousel-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.carousel-img.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(199, 125, 255, 0.6);
+  background: rgba(42, 10, 74, 0.65);
+  color: #e0aaff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: inherit;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s, transform 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 4px;
+}
+
+.carousel-btn:hover {
+  background: rgba(123, 44, 191, 0.85);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.carousel-btn.prev { left: 12px; }
+.carousel-btn.next { right: 12px; }
+
+.carousel-caption {
+  font-size: 1.6rem;
+  font-style: italic;
+  color: #e0aaff;
+  text-shadow: 0 0 20px rgba(199, 125, 255, 0.6);
+  margin-bottom: 25px;
+}
+
+/* Точки-индикаторы */
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.carousel-dots .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(199, 125, 255, 0.35);
+  cursor: inherit;
+  transition: background 0.2s, transform 0.2s;
+  padding: 0;
+}
+
+.carousel-dots .dot.active {
+  background: #c77dff;
+  transform: scale(1.25);
+  box-shadow: 0 0 12px rgba(199, 125, 255, 0.9);
+}
+
+/* Адаптив */
+@media (max-width: 600px) {
+  .title { font-size: 1.9rem; }
+  .card { padding: 22px; }
+  .carousel { max-width: 100%; }
+  .carousel-btn { width: 38px; height: 38px; font-size: 22px; }
+  .carousel-caption { font-size: 1.25rem; }
+}
+/* ───────────── 🌿 ЛИАНЫ ПО КРАЯМ ───────────── */
+
+/* Контейнер лиан — поверх фона, но под контентом */
+.vines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Общая база для обеих лиан */
+.vine {
+  position: absolute;
+  top: 0;
+  width: 180px;
+  height: 100vh;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  opacity: 0.9;
+}
+
+/* Левая лиана */
+.vine-left {
+  left: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 1000' preserveAspectRatio='none'><path d='M40 0 C80 120 20 220 60 340 C100 460 30 560 70 680 C110 800 40 900 60 1000' stroke='%235a8f3c' stroke-width='4' fill='none' opacity='0.85'/><path d='M40 0 C10 100 60 200 30 300 C0 400 50 500 20 600' stroke='%237ba84a' stroke-width='2.5' fill='none' opacity='0.6'/><g fill='%237ba84a' opacity='0.9'><ellipse cx='55' cy='90' rx='16' ry='9' transform='rotate(30 55 90)'/><ellipse cx='40' cy='200' rx='15' ry='8' transform='rotate(-40 40 200)'/><ellipse cx='70' cy='320' rx='17' ry='9' transform='rotate(25 70 320)'/><ellipse cx='50' cy='440' rx='15' ry='8' transform='rotate(-35 50 440)'/><ellipse cx='75' cy='560' rx='16' ry='9' transform='rotate(30 75 560)'/><ellipse cx='55' cy='680' rx='15' ry='8' transform='rotate(-40 55 680)'/><ellipse cx='70' cy='800' rx='16' ry='9' transform='rotate(25 70 800)'/><ellipse cx='55' cy='910' rx='15' ry='8' transform='rotate(-30 55 910)'/></g><g fill='%235a8f3c' opacity='0.75'><ellipse cx='25' cy='150' rx='13' ry='7' transform='rotate(-50 25 150)'/><ellipse cx='60' cy='260' rx='14' ry='8' transform='rotate(35 60 260)'/><ellipse cx='30' cy='390' rx='13' ry='7' transform='rotate(-45 30 390)'/><ellipse cx='65' cy='500' rx='14' ry='8' transform='rotate(30 65 500)'/><ellipse cx='35' cy='620' rx='13' ry='7' transform='rotate(-50 35 620)'/><ellipse cx='60' cy='740' rx='14' ry='8' transform='rotate(35 60 740)'/><ellipse cx='40' cy='860' rx='13' ry='7' transform='rotate(-40 40 860)'/></g><g opacity='0.95'><circle cx='60' cy='130' r='6' fill='%23c77dff'/><circle cx='35' cy='290' r='5' fill='%23e0aaff'/><circle cx='72' cy='410' r='6' fill='%23c77dff'/><circle cx='45' cy='530' r='5' fill='%23e0aaff'/><circle cx='70' cy='650' r='6' fill='%23c77dff'/><circle cx='40' cy='770' r='5' fill='%23e0aaff'/><circle cx='65' cy='880' r='6' fill='%23c77dff'/></g></svg>");
+  animation: sway 8s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+/* Правая лиана — зеркальная копия */
+.vine-right {
+  right: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 1000' preserveAspectRatio='none'><path d='M140 0 C100 120 160 220 120 340 C80 460 150 560 110 680 C70 800 140 900 120 1000' stroke='%235a8f3c' stroke-width='4' fill='none' opacity='0.85'/><path d='M140 0 C170 100 120 200 150 300 C180 400 130 500 160 600' stroke='%237ba84a' stroke-width='2.5' fill='none' opacity='0.6'/><g fill='%237ba84a' opacity='0.9'><ellipse cx='125' cy='90' rx='16' ry='9' transform='rotate(-30 125 90)'/><ellipse cx='140' cy='200' rx='15' ry='8' transform='rotate(40 140 200)'/><ellipse cx='110' cy='320' rx='17' ry='9' transform='rotate(-25 110 320)'/><ellipse cx='130' cy='440' rx='15' ry='8' transform='rotate(35 130 440)'/><ellipse cx='105' cy='560' rx='16' ry='9' transform='rotate(-30 105 560)'/><ellipse cx='125' cy='680' rx='15' ry='8' transform='rotate(40 125 680)'/><ellipse cx='110' cy='800' rx='16' ry='9' transform='rotate(-25 110 800)'/><ellipse cx='125' cy='910' rx='15' ry='8' transform='rotate(30 125 910)'/></g><g fill='%235a8f3c' opacity='0.75'><ellipse cx='155' cy='150' rx='13' ry='7' transform='rotate(50 155 150)'/><ellipse cx='120' cy='260' rx='14' ry='8' transform='rotate(-35 120 260)'/><ellipse cx='150' cy='390' rx='13' ry='7' transform='rotate(45 150 390)'/><ellipse cx='115' cy='500' rx='14' ry='8' transform='rotate(-30 115 500)'/><ellipse cx='145' cy='620' rx='13' ry='7' transform='rotate(50 145 620)'/><ellipse cx='120' cy='740' rx='14' ry='8' transform='rotate(-35 120 740)'/><ellipse cx='140' cy='860' rx='13' ry='7' transform='rotate(40 140 860)'/></g><g opacity='0.95'><circle cx='120' cy='130' r='6' fill='%23c77dff'/><circle cx='145' cy='290' r='5' fill='%23e0aaff'/><circle cx='108' cy='410' r='6' fill='%23c77dff'/><circle cx='135' cy='530' r='5' fill='%23e0aaff'/><circle cx='110' cy='650' r='6' fill='%23c77dff'/><circle cx='140' cy='770' r='5' fill='%23e0aaff'/><circle cx='115' cy='880' r='6' fill='%23c77dff'/></g></svg>");
+  animation: sway 8s ease-in-out infinite 2s;
+  transform-origin: top center;
+}
+
+/* Лёгкое покачивание, как от ветра */
+@keyframes sway {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50%      { transform: rotate(1.2deg); }
+}
+
+/* На мобильных делаем лианы уже, чтобы не мешать тексту */
+@media (max-width: 700px) {
+  .vine { width: 90px; opacity: 0.55; }
+}
+
+/* На очень узких экранах почти прячем */
+@media (max-width: 420px) {
+  .vine { width: 60px; opacity: 0.35; }
+}
+/* ───────────── ✉️ КОНВЕРТ (стр. 1) ───────────── */
+
+.envelope-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 30px auto 40px;
+}
+
+.envelope {
+  position: relative;
+  width: 360px;
+  height: 240px;
+  cursor: inherit;
+  filter: drop-shadow(0 15px 35px rgba(123, 44, 191, 0.6));
+  transition: transform 0.3s ease;
+}
+
+.envelope:hover {
+  transform: translateY(-4px);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #6a2fa0, #4b1b7a);
+  border-radius: 12px;
+  border: 2px solid #9d4edd;
+}
+
+/* Письмо внутри */
+.letter {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 20px;
+  bottom: 20px;
+  background: linear-gradient(180deg, #fbf5ff, #f3e8ff);
+  border-radius: 8px;
+  padding: 0;
+  overflow: hidden;
+  z-index: 2;
+  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
+              top 0.7s ease,
+              bottom 0.7s ease,
+              left 0.7s ease,
+              right 0.7s ease,
+              z-index 0s 0.35s;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.letter-inner {
+  padding: 24px 26px;
+  height: 100%;
+  overflow-y: auto;
+  color: #2a0a4a;
+}
+
+.letter-inner h2 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: #4b1b7a;
+}
+
+.letter-inner p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+/* Передняя часть конверта (карман) */
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #7b2cbf, #5a1a8a);
+  border-radius: 12px;
+  clip-path: polygon(0 100%, 0 40%, 50% 65%, 100% 40%, 100% 100%);
+  z-index: 3;
+  pointer-events: none;
+  border: 2px solid #9d4edd;
+}
+
+/* Клапан */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+  background: linear-gradient(180deg, #9d4edd, #7b2cbf);
+  border-radius: 12px 12px 0 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.6s ease;
+  z-index: 4;
+  border: 2px solid #c77dff;
+  border-bottom: none;
+}
+
+.envelope-heart {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 28px;
+  z-index: 5;
+  transition: opacity 0.3s;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+}
+
+/* Открытое состояние */
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .envelope-heart {
+  opacity: 0;
+}
+
+.envelope.open .letter {
+  transform: translateY(-100px);
+  top: -180px;
+  bottom: 120px;
+  left: -40px;
+  right: -40px;
+  z-index: 6;
+  height: auto;
+  min-height: 420px;
+  transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s,
+              top 0.8s ease 0.3s,
+              bottom 0.8s ease 0.3s,
+              left 0.8s ease 0.3s,
+              right 0.8s ease 0.3s;
+}
+
+.envelope-hint {
+  margin-top: 20px;
+  color: #cbb2ff;
+  font-style: italic;
+  font-size: 0.95rem;
+  animation: pulse 2s ease-in-out infinite;
+  transition: opacity 0.3s;
+}
+
+.envelope-hint.hidden {
+  opacity: 0;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50%      { opacity: 1; }
+}
+
+/* ───────────── 🔢 СЧЁТЧИК (стр. 4) ───────────── */
+
+.counter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin: 40px 0 25px;
+}
+
+.counter-item {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(199, 125, 255, 0.4);
+  border-radius: 18px;
+  padding: 22px 26px;
+  min-width: 110px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 25px rgba(123, 44, 191, 0.35);
+}
+
+.counter-num {
+  display: block;
+  font-size: 2.4rem;
+  font-weight: bold;
+  color: #e0aaff;
+  text-shadow: 0 0 20px rgba(199, 125, 255, 0.7);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.counter-label {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: #cbb2ff;
+  letter-spacing: 1px;
+  text-transform: lowercase;
+}
+
+.counter-note {
+  font-style: italic;
+  color: #cbb2ff;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+/* ───────────── ⭐ ЗВЁЗДНОЕ НЕБО (стр. 5) ───────────── */
+
+.star-page {
+  background: radial-gradient(ellipse at top, #1a0530 0%, #0d0218 60%, #05000d 100%);
+}
+
+.sky {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  margin: 30px auto;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(199, 125, 255, 0.25);
+  background: radial-gradient(ellipse at bottom, #1a0530 0%, #05000d 100%);
+  box-shadow: inset 0 0 60px rgba(123, 44, 191, 0.3);
+}
+
+.star-bg {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  animation: twinkle 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.4); }
+}
+
+.constellation {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.constellation-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.5;
+  transition: opacity 0.4s;
+}
+
+.constellation-lines line {
+  stroke: #c77dff;
+  stroke-width: 0.3;
+  stroke-dasharray: 1 0.8;
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.5;
+}
+
+.constellation-star {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  background: radial-gradient(circle, #fff 0%, #e0aaff 40%, #7b2cbf 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 10px #c77dff, 0 0 20px #9d4edd;
+  animation: twinkle 2.5s ease-in-out infinite;
+  pointer-events: auto;
+  cursor: inherit;
+}
+
+.constellation-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 8px 16px;
+  background: rgba(42, 10, 74, 0.95);
+  border: 1px solid #c77dff;
+  border-radius: 20px;
+  color: #f3e8ff;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  z-index: 10;
+  box-shadow: 0 4px 20px rgba(199, 125, 255, 0.5);
+  margin-top: -30px;
+}
+
+.constellation:hover .constellation-lines {
+  opacity: 1;
+}
+
+.constellation:hover .constellation-label {
+  opacity: 1;
+}
+
+.shooting-star {
+  position: absolute;
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #fff, #c77dff, transparent);
+  border-radius: 50%;
+  animation: shoot 1.8s linear forwards;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px #fff);
+  transform: rotate(35deg);
+  transform-origin: left center;
+}
+
+@keyframes shoot {
+  0%   { transform: translate(0, 0) rotate(35deg); opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: translate(300px, 200px) rotate(35deg); opacity: 0; }
+}
+
+/* Мобильная адаптация */
+@media (max-width: 600px) {
+  .envelope { width: 290px; height: 200px; }
+  .letter-inner { padding: 16px 18px; font-size: 0.9rem; }
+  .letter-inner p { font-size: 0.85rem; }
+  .envelope.open .letter {
+    top: -180px; bottom: 120px;
+    left: -20px; right: -20px;
+    min-height: 380px;
+  }
+  .counter-num { font-size: 1.8rem; }
+  .counter-item { padding: 16px 18px; min-width: 85px; }
+  .sky { height: 380px; }
+  .constellation-label { font-size: 0.75rem; padding: 6px 12px; }
+}

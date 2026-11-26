@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мы конечно круче но тем не менее</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hearts-bg"></div>
+<div class="vines">
+  <div class="vine vine-left"></div>
+  <div class="vine vine-right"></div>
+</div>
+
+  <main class="container">
+    <h1 class="title">Ну мы ну мы</h1>
+
+    <div class="carousel">
+      <button class="carousel-btn prev" aria-label="Назад">‹</button>
+
+      <div class="carousel-track">
+        <!-- ✏️ Если фото в формате .png — поменяй .jpg на .png в src ниже -->
+        <img src="photos/фото1.jpg" alt="Фото 1" class="carousel-img active">
+        <img src="photos/фото2.jpg" alt="Фото 2" class="carousel-img">
+        <img src="photos/фото3.jpg" alt="Фото 3" class="carousel-img">
+        <img src="photos/фото4.jpg" alt="Фото 4" class="carousel-img">
+        <img src="photos/фото5.jpg" alt="Фото 5" class="carousel-img">
+		<img src="photos/фото6.jpg" alt="Фото 6" class="carousel-img">
+      </div>
+
+      <button class="carousel-btn next" aria-label="Вперёд">›</button>
+    </div>
+
+    <p class="carousel-caption">ну мы ну мы</p>
+
+    <div class="carousel-dots" id="dots"></div>
+
+    <div class="nav">
+  <a href="page2.html" class="btn btn-secondary">← Назад</a>
+  <a href="page4.html" class="btn">Дальше →</a>
+</div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

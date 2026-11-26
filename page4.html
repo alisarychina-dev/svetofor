@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сколько мы вместе (очев но будет всегда видно прикольно ж)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hearts-bg"></div>
+
+  <div class="vines">
+    <div class="vine vine-left"></div>
+    <div class="vine vine-right"></div>
+  </div>
+
+  <main class="container">
+    <h1 class="title">Мы вместе уже…</h1>
+    <p class="subtitle">и каждая секунда - счастье</p>
+
+    <div class="counter">
+      <div class="counter-item">
+        <span class="counter-num" id="days">0</span>
+        <span class="counter-label">дней</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-num" id="hours">0</span>
+        <span class="counter-label">часов</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-num" id="minutes">0</span>
+        <span class="counter-label">минут</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-num" id="seconds">0</span>
+        <span class="counter-label">секунд</span>
+      </div>
+    </div>
+
+    <p class="counter-note">…и это только начало </p>
+
+    <div class="nav">
+      <a href="page3.html" class="btn btn-secondary">← Назад</a>
+    </div>
+  </main>
+
+  <script>
+    /* ✏️ ВПИШИ ДАТУ ВАШЕГО ПЕРВОГО ДНЯ ВМЕСТЕ */
+    /* Формат: new Date(ГОД, МЕСЯЦ-1, ДЕНЬ, ЧАС, МИНУТА) */
+    /* Пример: 14 октября 2026, 18:30 → new Date(2026, 9, 14, 18, 30) */
+    const START_DATE = new Date(2026, 9, 29, 2, 14);
+    /* /конец даты */
+
+    function updateCounter() {
+      const now = new Date();
+      let diff = Math.floor((now - START_DATE) / 1000);
+
+      const d = Math.floor(diff / 86400); diff -= d * 86400;
+      const h = Math.floor(diff / 3600);  diff -= h * 3600;
+      const m = Math.floor(diff / 60);    diff -= m * 60;
+      const s = diff;
+
+      const pad = (n) => String(n).padStart(2, '0');
+      document.getElementById('days').textContent = d;
+      document.getElementById('hours').textContent = pad(h);
+      document.getElementById('minutes').textContent = pad(m);
+      document.getElementById('seconds').textContent = pad(s);
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
